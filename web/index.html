@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgriPlan | Smart Crop Activity Planner</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-icon">🌱</span>
+            <div>
+                <h2>AgriPlan</h2>
+                <p>Smart Crop Activity Planner</p>
+            </div>
+        </div>
+
+        <span class="tag">FARM MANAGEMENT</span>
+    </header>
+
+    <div class="layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <h3>MENU</h3>
+
+            <button class="nav-btn active" data-page="dashboard">
+                <span>▦</span> Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="farms">
+                <span>🌿</span> Manage Farms
+            </button>
+
+            <button class="nav-btn" data-page="crops">
+                <span>🌾</span> Manage Crops
+            </button>
+
+            <button class="nav-btn" data-page="activities">
+                <span>📋</span> Activities
+            </button>
+
+            <button class="nav-btn" data-page="reports">
+                <span>📊</span> Reports
+            </button>
+
+            <div class="sidebar-note">
+                <span>🌱</span>
+                <p>Plan better.<br>Grow smarter.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="page active">
+
+                <div class="welcome">
+                    <div>
+                        <p class="eyebrow">FARM OVERVIEW</p>
+                        <h1>Smart Farming Dashboard</h1>
+                        <p>Manage your farms, crops and daily activities.</p>
+                    </div>
+
+                    <div class="date-box" id="todayDate"></div>
+                </div>
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <span>🌿</span>
+                        <p>Total Farms</p>
+                        <h2 id="totalFarms">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>🌾</span>
+                        <p>Total Crops</p>
+                        <h2 id="totalCrops">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>📋</span>
+                        <p>Pending Tasks</p>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>✅</span>
+                        <p>Completed Tasks</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>⚠️</span>
+                        <p>Overdue Tasks</p>
+                        <h2 id="overdueTasks">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- WELCOME PANEL -->
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Welcome to AgriPlan</h2>
+                            <p>Your farm activity planning space.</p>
+                        </div>
+                        <span class="status">Ready</span>
+                    </div>
+
+                    <div class="welcome-grid">
+
+                        <div>
+                            <h3>🌱 Farm Management</h3>
+                            <p>Keep farm and field information organised.</p>
+                        </div>
+
+                        <div>
+                            <h3>📅 Activity Planning</h3>
+                            <p>Plan irrigation, fertilizer and harvesting work.</p>
+                        </div>
+
+                        <div>
+                            <h3>📊 Progress Reports</h3>
+                            <p>Review activity progress and farming costs.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- UPCOMING ACTIVITIES -->
+                <div class="panel">
+                    <h2>Upcoming Activities</h2>
+                    <p class="muted">Your scheduled farming activities.</p>
+
+                    <div id="upcomingActivities">
+                        <p class="muted">Loading activities...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FARMS -->
+            <section id="farms" class="page">
+
+                <div class="page-heading image-heading">
+
+                    <img src="images/farm.jpeg"
+                         alt="Green agricultural farm">
+
+                    <div>
+                        <p class="eyebrow">FARM DETAILS</p>
+                        <h1>Manage Farms</h1>
+                        <p>Add and organise your farm information.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Register a New Farm</h2>
+
+                    <form id="farmForm">
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="farmId">Farm ID</label>
+                                <input type="number" id="farmId" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="farmName">Farm Name</label>
+                                <input type="text" id="farmName" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="farmArea">Total Area (acres)</label>
+                                <input type="number" id="farmArea"
+                                       min="0.1" step="0.1" required>
+                            </div>
+
+                        </div>
+
+                        <button class="primary-btn" type="submit">
+                            Register Farm
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>Registered Farms</h2>
+
+                    <div id="farmList">
+                        <p class="muted">Loading farms...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- CROPS -->
+            <section id="crops" class="page">
+
+                <div class="page-heading image-heading">
+
+                    <img src="images/crop-field.jpeg"
+                         alt="Green crop field">
+
+                    <div>
+                        <p class="eyebrow">CROP DETAILS</p>
+                        <h1>Manage Crops</h1>
+                        <p>Maintain crop and field information.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Register a New Crop</h2>
+
+                    <form id="cropForm">
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="cropId">Crop ID</label>
+                                <input type="number" id="cropId" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="cropFarmId">Farm ID</label>
+                                <input type="number" id="cropFarmId" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="cropName">Crop Name</label>
+                                <input type="text" id="cropName" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="fieldArea">Field Area (acres)</label>
+                                <input type="number" id="fieldArea"
+                                       min="0.1" step="0.1" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="sowingDate">Sowing Date</label>
+                                <input type="date" id="sowingDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="harvestDate">Expected Harvest Date</label>
+                                <input type="date" id="harvestDate" required>
+                            </div>
+
+                        </div>
+
+                        <button class="primary-btn" type="submit">
+                            Register Crop
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>Registered Crops</h2>
+
+                    <div id="cropList">
+                        <p class="muted">Loading crops...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- ACTIVITIES -->
+            <section id="activities" class="page">
+
+                <div class="page-heading image-heading">
+
+                    <img src="images/planting.jpeg"
+                         alt="Farmer planting seedlings">
+
+                    <div>
+                        <p class="eyebrow">WORK SCHEDULE</p>
+                        <h1>Crop Activities</h1>
+                        <p>Plan and manage your farming tasks.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Schedule New Activity</h2>
+
+                    <form id="activityForm">
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label for="activityId">Activity ID</label>
+                                <input type="number" id="activityId" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="activityCropId">Crop ID</label>
+                                <input type="number" id="activityCropId" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="activityName">Activity Type</label>
+
+                                <select id="activityName" required>
+                                    <option value="">Select Activity</option>
+                                    <option value="Irrigation">Irrigation</option>
+                                    <option value="Fertilizer Application">
+                                        Fertilizer Application
+                                    </option>
+                                    <option value="Harvesting">Harvesting</option>
+                                </select>
+                            </div>
+
+                            <div class="field">
+                                <label for="dueDate">Due Date</label>
+                                <input type="date" id="dueDate" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="workerName">Responsible Worker</label>
+                                <input type="text" id="workerName" required>
+                            </div>
+
+                            <div class="field">
+                                <label for="activityCost">Estimated Cost (₹)</label>
+                                <input type="number" id="activityCost"
+                                       min="0" step="0.01" required>
+                            </div>
+
+                        </div>
+
+                        <button class="primary-btn" type="submit">
+                            Schedule Activity
+                        </button>
+                    </form>
+                </div>
+
+                <div class="panel">
+                    <h2>Activity Status</h2>
+
+                    <div id="activityList">
+                        <p class="muted">Loading activities...</p>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="page">
+
+                <div class="page-heading image-heading">
+
+                    <img src="images/reports.jpeg"
+                         alt="Agricultural crop field and farming report">
+
+                    <div>
+                        <p class="eyebrow">PROJECT SUMMARY</p>
+                        <h1>Reports & Analysis</h1>
+                        <p>Review crop progress, scheduled work and farming expenses.</p>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Farm Reports</h2>
+                            <p class="muted">
+                                Reports are calculated from your saved farm records.
+                            </p>
+                        </div>
+
+                        <span class="status">Live Data</span>
+                    </div>
+
+                    <div id="reportsContent">
+                        <p class="empty">Loading reports...</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notice" class="notice"></div>
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
